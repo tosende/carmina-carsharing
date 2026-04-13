@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carsharing · Coral Carmina</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f8f7f5;--bd:#e2ddd8;--bl:#eeebe7;--tx:#1a1714;--md:#4a4540;--mu:#9a928a;--red:#bd220b;--dk:#1a1714;--gn:#2a6e3f;--r:2px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+header{background:#fff;border-bottom:4px solid var(--red);padding:0 36px;display:flex;align-items:center;height:80px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(26,23,20,.07)}
+.hl{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.hl img{height:52px;width:auto;object-fit:contain}
+.hlsp{width:1px;height:32px;background:var(--bd)}
+.hllb{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.hs{flex:1}
+.bh{background:var(--dk);border:none;color:#fff;padding:10px 24px;font-family:'Jost',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:var(--r);transition:background .2s}
+.bh:hover{background:var(--red)}
+main{max-width:1060px;margin:0 auto;padding:48px 36px 80px}
+.pt{margin-bottom:48px;padding-bottom:28px;border-bottom:1px solid var(--bd)}
+.pt h1{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;letter-spacing:.02em;line-height:1.1}
+.pt h1 em{font-style:italic;color:var(--red)}
+.pt .desc{font-size:16px;color:var(--mu);font-weight:300;margin-top:10px;max-width:560px}
+.sl{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.sl::after{content:'';flex:1;height:1px;background:var(--bl)}
+.eg{display:grid;gap:1px;background:var(--bl);border:1px solid var(--bl);margin-bottom:56px}
+.er{background:var(--bg);display:grid;grid-template-columns:76px 1fr auto auto;align-items:center;gap:24px;padding:20px 24px;cursor:pointer;transition:background .15s}
+.er:hover{background:var(--bg2)}
+.er:hover .arr{opacity:1;transform:translateX(3px)}
+.db{text-align:center}
+.db .dy{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;line-height:1}
+.db .mt{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin-top:2px}
+.etn{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:4px}
+.emta{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mu);font-weight:300}
+.ests{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.est{font-size:14px;color:var(--mu);white-space:nowrap}
+.est strong{font-weight:600;color:var(--md)}
+.arr{font-size:22px;color:var(--red);opacity:.35;transition:all .2s}
+.mpty{text-align:center;padding:60px 20px;color:var(--mu);font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;font-style:italic;background:var(--bg2);border:1px solid var(--bl)}
+.dv{display:none}.dv.visible{display:block}
+.bb{background:none;border:none;font-family:'Jost',sans-serif;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-bottom:36px;padding:0;transition:color .15s}
+.bb:hover{color:var(--red)}
+.dhd{border-bottom:1px solid var(--bd);padding-bottom:28px;margin-bottom:40px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.dhd h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;letter-spacing:.01em;line-height:1.1}
+.dmt{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px;font-size:16px;color:var(--mu);font-weight:300}
+.bde{background:none;border:1px solid var(--bd);color:var(--mu);padding:8px 14px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;flex-shrink:0;transition:all .15s}
+.bde:hover{border-color:var(--red);color:var(--red)}
+.dsec{background:var(--bg2);border:1px solid var(--bl);padding:24px 28px;margin-bottom:44px}
+.dc2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.dcl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.dls{list-style:none;margin-bottom:10px}
+.dls li{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-bottom:1px solid var(--bl);font-size:15px}
+.dls li:last-child{border-bottom:none}
+.brm{background:none;border:none;color:var(--mu);cursor:pointer;font-size:18px;line-height:1;padding:0 2px;transition:color .15s}
+.brm:hover{color:var(--red)}
+.da{display:flex;gap:6px}
+.da input{flex:1;padding:9px 12px;border:1px solid var(--bd);font-family:'Jost',sans-serif;font-size:15px;background:var(--bg);color:var(--tx);border-radius:var(--r)}
+.da input:focus{outline:none;border-color:var(--red)}
+.da button{background:var(--dk);color:#fff;border:none;padding:9px 18px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.06em;cursor:pointer;transition:background .15s}
+.da button:hover{background:var(--red)}
+.vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.vgd{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;margin-bottom:20px}
+.vc{border:1px solid var(--bd);background:var(--bg);transition:box-shadow .18s,border-color .18s}
+.vc:hover{box-shadow:0 4px 24px rgba(26,23,20,.10);border-color:var(--dk)}
+.vch{background:var(--dk);padding:16px 20px;display:flex;align-items:flex-start;justify-content:space-between}
+.vchl{flex:1}
+.vnu{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px}
+.vnm{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:#fff;letter-spacing:.02em;line-height:1.2}
+.vtf{font-size:17px;color:rgba(255,255,255,.9);font-weight:500;margin-top:5px;letter-spacing:.04em}
+.vco{font-size:14px;color:rgba(255,255,255,.5);font-weight:300;margin-top:3px}
+.bdv{background:none;border:none;color:rgba(255,255,255,.25);cursor:pointer;font-size:20px;padding:0;flex-shrink:0;transition:color .15s}
+.bdv:hover{color:#e07060}
+.vbd{padding:18px 20px}
+.vfs{margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vf .lb{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+.vf input{width:100%;padding:7px 10px;border:1px solid var(--bl);border-radius:var(--r);font-family:'Jost',sans-serif;font-size:14px;background:var(--bg2);color:var(--tx);transition:border-color .15s}
+.vf input:focus{outline:none;border-color:var(--red);background:var(--bg)}
+.cbox{background:#f0f5f1;border:1px solid #c8dece;padding:14px 16px;margin-bottom:16px}
+.ctit{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gn);margin-bottom:10px}
+.crow{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:5px}
+.crow .cl{color:var(--md);font-weight:400}
+.crow .cv{font-weight:600;color:var(--md)}
+.crow.tot{border-top:1px solid #c8dece;margin-top:8px;padding-top:9px;font-size:16px}
+.crow.tot .cl{font-weight:700;color:var(--tx)}
+.crow.tot .cv{font-weight:800;color:var(--gn);font-size:19px}
+.cnote{font-size:13px;color:var(--mu);font-style:italic;margin-top:6px}
+.trip{margin-bottom:16px}
+.trip:last-child{margin-bottom:0}
+.tlb{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.tlb .pc{font-size:13px;letter-spacing:.04em;font-weight:400;text-transform:none}
+.ptrk{display:flex;gap:5px;margin-bottom:9px}
+.pd{height:6px;border-radius:3px;flex:1}
+.pd.occ{background:var(--red)}
+.pd.fr{background:var(--bd)}
+.pr{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid var(--bl);font-size:15px}
+.pr:last-child{border-bottom:none}
+.pn{flex:1;color:var(--md)}
+.brp{background:none;border:none;color:var(--bl);cursor:pointer;font-size:15px;padding:0;transition:color .15s}
+.brp:hover{color:var(--red)}
+.pa2{display:flex;gap:6px;margin-top:7px}
+.pa2 input{flex:1;padding:8px 12px;border:1px solid var(--bl);border-radius:var(--r);font-family:'Jost',sans-serif;font-size:14px;background:var(--bg2);color:var(--tx)}
+.pa2 input:focus{outline:none;border-color:var(--red)}
+.bj{background:var(--dk);color:#fff;border:none;padding:8px 16px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;cursor:pointer;white-space:nowrap;transition:background .15s}
+.bj:hover{background:var(--red)}
+.tf{font-size:14px;color:var(--mu);font-style:italic;padding:4px 0}
+.tdv{height:1px;background:var(--bl);margin:14px 0}
+.bp{background:var(--dk);color:#fff;border:none;padding:10px 24px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.bp:hover{background:var(--red)}
+.bs{background:transparent;color:var(--md);border:1px solid var(--bd);padding:10px 20px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.bs:hover{border-color:var(--mu);color:var(--tx)}
+.ov{display:none;position:fixed;inset:0;background:rgba(26,23,20,.55);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+.ov.open{display:flex}
+.mb{background:var(--bg);border:1px solid var(--bd);padding:36px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 4px 24px rgba(26,23,20,.10);animation:up .22s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.mb h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:6px}
+.mds{font-size:14px;color:var(--mu);font-weight:300;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--bl)}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.fg input,.fg select{width:100%;padding:11px 13px;border:1px solid var(--bd);border-radius:var(--r);font-family:'Jost',sans-serif;font-size:16px;background:var(--bg);color:var(--tx);transition:border-color .15s}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--dk)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.mac{display:flex;justify-content:flex-end;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid var(--bl)}
+.msb{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin:20px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--bl)}
+.csugg{background:var(--bg);border:1px solid var(--bd);border-top:none;overflow:hidden;margin-top:-12px;margin-bottom:12px;display:none;box-shadow:0 4px 12px rgba(26,23,20,.08)}
+.csugg button{display:block;width:100%;text-align:left;padding:11px 15px;font-family:'Jost',sans-serif;font-size:15px;background:none;border:none;border-bottom:1px solid var(--bl);cursor:pointer;transition:background .15s}
+.csugg button:last-child{border-bottom:none}
+.csugg button:hover{background:var(--bg2)}
+/* Loading overlay */
+.loading{position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.loading.hidden{display:none}
+.spinner{width:40px;height:40px;border:3px solid var(--bl);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-size:14px;color:var(--mu);letter-spacing:.06em}
+/* API config banner */
+.api-banner{background:#fff8e6;border:1px solid #f0d080;padding:16px 20px;margin-bottom:28px;font-size:14px;line-height:1.6}
+.api-banner strong{display:block;margin-bottom:4px;font-size:15px}
+.api-banner input{width:100%;margin-top:8px;padding:8px 12px;border:1px solid var(--bd);border-radius:var(--r);font-family:'Jost',sans-serif;font-size:14px}
+.api-banner button{margin-top:8px;background:var(--dk);color:#fff;border:none;padding:8px 18px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:13px;cursor:pointer}
+.api-banner button:hover{background:var(--red)}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--dk);color:#fff;padding:13px 28px;font-size:14px;letter-spacing:.06em;box-shadow:0 4px 24px rgba(26,23,20,.15);z-index:300;opacity:0;transition:all .25s;pointer-events:none;border-left:3px solid var(--red);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:700px){
+  html,body{width:100%;overflow-x:hidden}
+  header{padding:0 14px;height:64px}
+  .hl img{height:36px}.hlsp{display:none}.hllb{display:none}
+  .bh{padding:8px 14px;font-size:11px}
+  main{max-width:100%;width:100%;padding:22px 14px 60px}
+  .pt{margin-bottom:32px;padding-bottom:20px}
+  .pt h1{font-size:30px}.pt .desc{font-size:14px}
+  .er{grid-template-columns:56px 1fr;gap:10px;padding:14px}
+  .ests,.arr{display:none}.etn{font-size:19px}
+  .vgd{grid-template-columns:1fr}
+  .dc2,.fr2,.fr3,.vfs{grid-template-columns:1fr}
+  .dsec{padding:18px 14px}
+  .dhd h2{font-size:30px}
+  .vch{padding:14px 14px}.vbd{padding:14px 14px}
+  .mb{padding:24px 18px;max-height:95vh}.mb h3{font-size:24px}
+  .cbox{padding:12px 12px}
+  .crow{font-size:14px}.crow.tot .cv{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div class="loading" id="ldg">
+  <div class="spinner"></div>
+  <div class="loading-txt">Carregant dades...</div>
+</div>
+
+<header>
+  <div class="hl"><img id="logo-img" alt="Coral Carmina"><div class="hlsp"></div><div class="hllb">Carsharing</div></div>
+  <div class="hs"></div>
+  <button class="bh" id="bnouev">+ Nou esdeveniment</button>
+</header>
+
+<main>
+  <div id="vll">
+    <div class="pt">
+      <h1>Organitzem el <em>viatge</em></h1>
+      <div class="desc">Afegeix el teu vehicle o apunta&#39;t als cotxes disponibles per als propers concerts i assajos.</div>
+    </div>
+    <!-- API config banner (visible fins que es configuri la URL) -->
+    <div class="api-banner" id="apibanner">
+      <strong>&#9888;&#65039; Configura la connexio amb Google Sheets</strong>
+      Enganxa aqui la URL del teu Google Apps Script Web App per activar la sincronitzacio de dades entre tots els usuaris.
+      <input id="apiurl-input" placeholder="https://script.google.com/macros/s/XXXXXXXXX/exec" type="url">
+      <button id="apiurl-save">Desar URL i connectar</button>
+    </div>
+    <div class="sl">Propers esdeveniments</div>
+    <div id="evc"></div>
+  </div>
+
+  <div id="vdt" class="dv">
+    <button class="bb" id="btorn">&#8592; Tots els esdeveniments</button>
+    <div id="dhd"></div>
+    <div class="dsec">
+      <div class="sl" style="margin-bottom:8px">Llista de demanda</div>
+      <p style="font-size:15px;color:var(--mu);font-weight:300;margin-bottom:16px">Apunta&#39;t aqui si necessites transport. Quan hi hagi vehicle disponible, apunta&#39;t al cotxe i elimina&#39;t d&#39;aquesta llista.</p>
+      <div class="dc2">
+        <div><div class="dcl">Anada</div><ul class="dls" id="dla"></ul><div class="da"><input id="ida" placeholder="El teu nom..."><button id="bda">Afegir</button></div></div>
+        <div><div class="dcl">Tornada</div><ul class="dls" id="dlt"></ul><div class="da"><input id="idt" placeholder="El teu nom..."><button id="bdt">Afegir</button></div></div>
+      </div>
+    </div>
+    <div class="vh">
+      <div class="sl" style="margin:0;flex:1">Vehicles disponibles</div>
+      <button class="bp" id="bnouv">+ Afegir vehicle</button>
+    </div>
+    <div id="vgrd" class="vgd"></div>
+    <div id="vem" class="mpty" style="display:none">Encara no hi ha cap vehicle. Tens cotxe? Afegeix-lo!</div>
+  </div>
+</main>
+
+<!-- MODAL ESDEVENIMENT -->
+<div class="ov" id="mev">
+  <div class="mb">
+    <h3>Nou esdeveniment</h3>
+    <div class="mds">Concert, assaig o activitat fora de Barcelona</div>
+    <div class="fg"><label>Nom</label><input id="en" placeholder="Ex: Concert Sabadell..."></div>
+    <div class="fr2">
+      <div class="fg"><label>Data</label><input type="date" id="ed"></div>
+      <div class="fg"><label>Franja horaria</label><input id="eh" placeholder="Ex: 20:00-23:00"></div>
+    </div>
+    <div class="fg"><label>Lloc d&#39;arribada (adreca completa)</label><input id="el" placeholder="Ex: Carrer de Narcis Giralt 40, Sabadell"></div>
+    <div class="mac"><button class="bs" id="bcev">Cancel&#183;lar</button><button class="bp" id="bxev">Crear</button></div>
+  </div>
+</div>
+
+<!-- MODAL VEHICLE -->
+<div class="ov" id="mvh">
+  <div class="mb">
+    <h3>Afegir vehicle</h3>
+    <div class="mds">Tots els camps es poden editar despres directament a la targeta.</div>
+    <div class="fg">
+      <label>Conductor/a</label>
+      <input id="vc" placeholder="Nom i cognoms" autocomplete="off">
+      <div class="csugg" id="csugg"></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label>Telefon</label><input type="tel" id="vt" placeholder="6XX XXX XXX"></div>
+      <div class="fg"><label>Places disponibles</label><input type="number" id="vp" min="1" max="9" value="4"></div>
+    </div>
+    <div class="msb">Vehicle</div>
+    <div class="fr3">
+      <div class="fg"><label>Marca</label><input id="vmk" placeholder="Ex: Seat"></div>
+      <div class="fg"><label>Model</label><input id="vmo" placeholder="Ex: Leon"></div>
+      <div class="fg"><label>Color</label><input id="vcl" placeholder="Ex: Negre"></div>
+    </div>
+    <div class="fg"><label>Matricula</label><input id="vma" placeholder="Ex: 1234 ABC" style="text-transform:uppercase"></div>
+    <div class="msb">Anada</div>
+    <div class="fr2">
+      <div class="fg"><label>Lloc de sortida</label><input id="vla" placeholder="Carrer, placa..."></div>
+      <div class="fg"><label>Hora de sortida</label><input type="time" id="vha"></div>
+    </div>
+    <div class="fg"><label>Peatge anada (&#8364;, 0 si no n&#39;hi ha)</label><input type="number" id="vpa" min="0" step="0.10" value="0"></div>
+    <div class="msb">Tornada</div>
+    <div class="fr2">
+      <div class="fg"><label>Lloc d&#39;arribada (tornada)</label><input id="vlt" placeholder="Carrer, placa..."></div>
+      <div class="fg"><label>Hora de sortida</label><input type="time" id="vht"></div>
+    </div>
+    <div class="fg"><label>Peatge tornada (&#8364;, 0 si no n&#39;hi ha)</label><input type="number" id="vpt" min="0" step="0.10" value="0"></div>
+    <div class="mac"><button class="bs" id="bcvh">Cancel&#183;lar</button><button class="bp" id="bxvh">Afegir vehicle</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+document.getElementById('logo-img').src='data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAJEDASIAAhEBAxEB/8QAHAABAAMBAAMBAAAAAAAAAAAAAAYHCAUBBAkD/8QAOBAAAQMEAQMCBAQEBAcAAAAAAQIDBAAFBhEHEiExE0EIFFFhIjJxgRVCkaEWIyUzQ1JTcrHB4f/EABoBAQACAwEAAAAAAAAAAAAAAAABBQIEBgP/xAAsEQACAQMDAQcDBQAAAAAAAAAAAQIDBBEFIUESBhMUMVFhoSJx8CQzUoHB/9oADAMBAAIRAxEAPwDZdKV4cWlCCtaglKRsknQAoDzSqP5U5+tlhlLtmLNMXeUEkLk9Z9Jpe9aHb8f7HVVPJ5s5Uuq+uHLDSEnZTEhAgd99yQT/AHqtrarb0pdK3fsdNZ9k9QuqaqNKCf8AJ4+N2bIpWIneY+SepaXMjkpUexHpIGu4P07eK0rwPyK1nWNBuWv/AFqEkJmJ6NBe/Cx7aP0+tTa6nRuZ9Ecp+5jqnZe802h382pR5xnb77FkUpSrE5sUpSgFKUoBSlKAUpSgFKUoBSlKAVWvxJ3aRauKrh8rKLD0lSGBpBUVpUfxAH+Xtvv9N/WrKql/iryK1QsLVYZHqKuEwJXHRohJSFaKtj3GvH3Fat7JRt5vONmWuh0nV1CjFRz9S+GVd8OHGELM5My8X5lblqin0kNhXT6rpGzsjvoAj+orR8TjzDIzPoosEVaOnpCXdrAGtaAJ0P2rh/DdBYhcQ2csg7kBbzhI1tRUf/QA/arGrx0+0p0qEdt2sm92g1e5uL6olNqMW0km15bfJkL4kY/HkC8IteMQ3I93iOFM30Rpggjejs/mH27eQa6HwcLkDP7m2gH0FW1Rc+mw4jp/8mrB5H4Bh5TlUq/Qr8q3KmOdb7JjeonegCUkKHc6339zU14q41snH0SQi3OPSpcnpD8h7QKgPAAHgd60adhXd73sklFPgvbnXrJaL4WE3Ocks5zs+d3wuPMm9K5t6v8AY7I2ld4u8G3pV+UyH0t7/TZ71+9oultu8MTLVPjToxOg7HdC07+mx71edUc4zucE6U1HraePXg9uqDxONknK2e5vNl53k1htNivCrXboVmkpjg+mkda3CUkqJPfR8bNX5VEQ7LyjxrneWv4hh9vyuw5Hcf4kyV3VMR2K6tI9RKgpJBG/GvYDv7VJiiW5Dn7uJ3uDgdmsV/ze/MWwTJPpOspcQwFFAcdWsoT1qIOkgbP07iuXO59xpjG8XvcaxZBcBkT0iMxEiRQ5JaeZH421Ng7Kt9u2/r4rm3u08m2Pkxvkiw4bAvMm8WFmBc7Wq7JZMN9CyoFLhSQtGjrsPY+K5eF8TZdZnuM5M1qI5Itl5uV1vfpPjoYVKQrSUb7q0SB2/wDtCcInOUcmX+x2RN6VxfkT8BuCJsxwyorRip6SpaChboUpaQO4SD9ia4N+y+ReOXuIJlkuc9my36BOlrjJeUht9JYQtv1EA6UR1dt70fFRrmPjnNb9yLk0tOIsZZbbvbGotoek3wxWrOsNqS4otaIWSohXj289zXWwvAczauPDc252hmH/AITtkuBdEiWhzoPppaaUnX5gsICtDx1aPihOEXxSlKkwFKUoBSlKAVQPxX4g7c2mcoVLhw41viqaUXOouPrKtpQkAfr3Jq/q5+R2eDfrLKtNxZQ9HkNlCkqSCB9D39we9a91QVek4PksdKv5WF3CuuPP7c/BCfhyu0a48TWdpqQyt2I2WHUJV3QQo62Pbto1N71erTZYpk3a4xYTI/nedCQf035rG+T8Tch4vd3IsC2T5rDiihqTA2oOp9thPdP6Gvfs/CPJuROB65tfJJT+ALuEna9D6AbOv6VV0r65hBUlReVt7HVXWg6dVqyundxUJNvG2d+PP/C38x+IrErWtcexRpN6eT/xE/5TO/8AuV3P7Cqnv3KPJOdOOItko26N1JbREgbC1lR0BsbWr7+BVp4r8O2N21oOXOa/cJCkBKw4hJbB7bKRrYPkDZNWtjmL4/jra0WW0xIXWrqWWmwFKP3PmvTw15cfuz6V6I11qOi6cv0tJ1J+svL8/ozGngLN7h8tLmXKM8t+T6cgrU51to/6n4wCR/fxWkuPMQtuE421Y7Wp1bSVqcW46QVuLPknQA+g/apFSty2saNu3KC3ZTalr15qMFTqv6Vwlj8wKo+BkfJ3ImdZVGw7IbRjVixu4/w1Kn7d807MdSAXColQCUg+NaOtVeFZ5xy73rh/PM4gXTB8pvdsvt4VdbZNs0EykKDgHU2vR/CpJ7d/Ot+NVtlOiQcwZRdcaZsaHc3uVrvkKN8xN+Sxl+dAlpOwVOhCVemnaFdgsKA/rUnunL3H1jseP3O95TEZYv0VciBIRHd9OSG0pLhTpJKfzp0lR6iTobNVdynfM3uuWvNSrVyJFxu5WBCrTDscIBZlOBQWiYdEoI2Np2NCufw9jd/TJ4JTcMYu0YWGPfWLl81CWkRXCE+mVkjSeoj8JOt67UJwsFsXnm/jm0vuRpV2nKkNRWZjzTNqlOKaYdR1ocX0tkJHSdnZ7eDo9q/Sw81cdXzIIFltl6fdeuKiiE+qA+3HkLA30IdUgIUrX0P9+1Ry2WO8J5n5ZuDlpmiFcLJCahvlhXpyFpZdCkoVrSiCQCB9ailuxnJGeFODoX8AuabhasngOz2TEX6sRkJkBa3E62hI6k7J0BsUIwifwOTLHYX8xn5Tm7Eu3229ogIbbtTyDb1LGksKKUEukn+cbH3rt4rythWSv3WNbJ8wSbWx8zJjyLdIYd9H2cShaApaTrtoE/buKofJsQyt5rkMM41d3DM5DgTY3TDcPrR0rBU6jt+JA91DsKnXJduzaPzre8hxK0y3Hhx4tiFKEcqZVNEl1SG+rXSXNEEJ89x7UJwifYpyrhuS5KMcgSbjHua2lPMMT7XIiF9tP5lI9VCeoDt9/tU4rKmAHIp/MvHuRTLRyVMbjRJMO6TL9B6G2JLrQ/2wAAlvqCtnWvy1quiMWsClKVJApSlAUX8X+T8nY5iUR3juJIDR613OdHZDjkdAKQkJ3vySdkAka9qwrdOTuTLnML8vOcmW4T36bi6kfoAlQFfVmXHYlxnI0plDzDqShxtadpUk+QQfIrjQcLxCCVGHjFnYKlFZKITY7k7J8VDjkzjPCwfNS0cg81RYK5UDLMzMRrstfzT7iE7+pOwKk3FnKXM1z5OsnoX/ACS9yEyUBcFTzi0ON9QC+tA7dOvcjt5r6PtsMtt+m2y2hH/KlIA/pXrx7Ta489c+PbojMtaOhb6GUpWpO96KgNkbAqOlGXe+x7g8UpSsjyFKUoBSlKAUpSgFKUoBSlKAUpSgP//Z';
+
+// ── API URL ──────────────────────────────────────────────────
+// Canvia aquest valor un cop tinguis la URL del teu Apps Script
+var API_URL = localStorage.getItem('carmina_api_url') || '';
+var KDR = 'carmina_drivers_v4';
+
+var D = {events:[]};
+var DRIVERS = [];
+var AID = null;
+var saving = false;
+
+// API banner setup
+function checkBanner(){
+  var b = document.getElementById('apibanner');
+  if(API_URL){ b.style.display='none'; }
+  else { b.style.display=''; document.getElementById('apiurl-input').value=API_URL||''; }
+}
+document.getElementById('apiurl-save').addEventListener('click', function(){
+  var url = document.getElementById('apiurl-input').value.trim();
+  if(!url){ toast('Entra una URL valida'); return; }
+  API_URL = url;
+  localStorage.setItem('carmina_api_url', url);
+  checkBanner();
+  loadAll();
+  toast('URL desada. Connectant...');
+});
+
+// ── AJAX helpers ─────────────────────────────────────────────
+function apiGet(cb){
+  if(!API_URL){ cb(null,'Falta la URL de lAPI'); return; }
+  fetch(API_URL)
+    .then(function(r){ return r.json(); })
+    .then(function(res){ cb(res.data, res.ok?null:res.error); })
+    .catch(function(e){ cb(null, e.toString()); });
+}
+function apiPost(payload, cb){
+  if(!API_URL){ cb(null,'Falta la URL de lAPI'); return; }
+  fetch(API_URL, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  })
+    .then(function(r){ return r.json(); })
+    .then(function(res){ cb(res.data, res.ok?null:res.error); })
+    .catch(function(e){ cb(null, e.toString()); });
+}
+
+// ── LOAD / SAVE ──────────────────────────────────────────────
+function showLoading(){ document.getElementById('ldg').classList.remove('hidden'); }
+function hideLoading(){ document.getElementById('ldg').classList.add('hidden'); }
+
+function loadAll(){
+  showLoading();
+  // Load drivers from localStorage (local per dispositiu)
+  try{ var dr=localStorage.getItem(KDR); if(dr) DRIVERS=JSON.parse(dr); }catch(e){}
+  apiGet(function(data, err){
+    hideLoading();
+    if(data){ D=data; }
+    else {
+      // Fallback: localStorage
+      try{ var ld=localStorage.getItem('carmina_v4'); if(ld) D=JSON.parse(ld); }catch(e){}
+      if(err) toast('No es pot connectar amb el servidor. Mode local.');
+    }
+    renderList();
+  });
+}
+
+function saveAll(cb){
+  if(saving) return;
+  saving=true;
+  // Desa localment sempre
+  try{ localStorage.setItem('carmina_v4', JSON.stringify(D)); }catch(e){}
+  // Desa al servidor
+  apiPost({action:'saveAll', events:D.events, drivers:DRIVERS}, function(data, err){
+    saving=false;
+    if(data){ D=data; }
+    if(err) toast('Error desant al servidor. Desat localment.');
+    if(cb) cb();
+  });
+}
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+
+// ── DATE UTILS ───────────────────────────────────────────────
+var MES=['GEN','FEB','MAR','ABR','MAI','JUN','JUL','AGO','SET','OCT','NOV','DES'];
+var MESL=['gener','febrer','marc','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+var DIES=['dg','dl','dt','dc','dj','dv','ds'];
+function pd(s){ if(!s)return null; var d=new Date(s+'T00:00:00'); return isNaN(d.getTime())?null:d; }
+function fday(s){ var d=pd(s); return d?d.getDate():'--'; }
+function fmth(s){ var d=pd(s); return d?MES[d.getMonth()]+' '+d.getFullYear():''; }
+function ffull(s){ var d=pd(s); if(!d)return''; return DIES[d.getDay()]+' '+d.getDate()+' de '+MESL[d.getMonth()]+' de '+d.getFullYear(); }
+
+// ── TOAST ────────────────────────────────────────────────────
+function toast(m){ var el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); setTimeout(function(){ el.classList.remove('show'); },3000); }
+function closeAll(){ document.querySelectorAll('.ov').forEach(function(m){ m.classList.remove('open'); }); }
+
+// ── DISTANCE ─────────────────────────────────────────────────
+function haversine(a,b,c,e){ var R=6371,dL=(c-a)*Math.PI/180,dN=(e-b)*Math.PI/180,f=Math.sin(dL/2)*Math.sin(dL/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dN/2)*Math.sin(dN/2); return Math.round(R*2*Math.atan2(Math.sqrt(f),Math.sqrt(1-f))); }
+function geocode(addr,cb){ fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(addr),{headers:{'Accept-Language':'ca,es'}}).then(function(r){return r.json();}).then(function(data){cb(data&&data.length?parseFloat(data[0].lat):null,data&&data.length?parseFloat(data[0].lon):null);}).catch(function(){cb(null,null);}); }
+function calcDist(from,to,cb){ geocode(from,function(a,b){ if(a===null){cb(null);return;} geocode(to,function(c,e){ cb(c===null?null:haversine(a,b,c,e)); }); }); }
+
+// ── COST ─────────────────────────────────────────────────────
+function calcCost(c){ var km=parseFloat(c.km)||0,pa=parseFloat(c.peatgeAnada)||0,pt=parseFloat(c.peatgeTornada)||0,pl=Math.max(1,parseInt(c.places)||4),comb=parseFloat((km*0.12).toFixed(2)); return{km:km,comb:comb,pa:pa,pt:pt,anada:parseFloat(((comb+pa)/pl).toFixed(2)),tornada:parseFloat(((comb+pt)/pl).toFixed(2))}; }
+
+// ── RENDER LIST ──────────────────────────────────────────────
+function renderList(){
+  var c=document.getElementById('evc');
+  var evs=D.events.slice().sort(function(a,b){ return (a.data||'')<(b.data||'')?1:-1; });
+  if(!evs.length){ c.innerHTML='<div class="mpty">Encara no hi ha cap esdeveniment programat</div>'; return; }
+  var g=document.createElement('div'); g.className='eg';
+  evs.forEach(function(ev){
+    var co=ev.cotxes||[];
+    var pl=co.reduce(function(s,x){ return s+(parseInt(x.places)||0); },0);
+    var r=document.createElement('div'); r.className='er';
+    r.innerHTML='<div class="db"><div class="dy">'+fday(ev.data)+'</div><div class="mt">'+fmth(ev.data)+'</div></div>'+
+      '<div><div class="etn">'+ev.nom+'</div><div class="emta">'+(ev.lloc?'<span>&#128205; '+ev.lloc+'</span>':'')+(ev.hora?'<span>&#128336; '+ev.hora+'</span>':'')+'</div></div>'+
+      '<div class="ests"><div class="est"><strong>'+co.length+'</strong> vehicle'+(co.length!==1?'s':'')+'</div><div class="est"><strong>'+pl+'</strong> places</div></div>'+
+      '<div class="arr">&#8250;</div>';
+    r.addEventListener('click',(function(id){ return function(){ openEv(id); }; })(ev.id));
+    g.appendChild(r);
+  });
+  c.innerHTML=''; c.appendChild(g);
+}
+
+// ── OPEN EVENT ───────────────────────────────────────────────
+function openEv(id){ AID=id; document.getElementById('vll').style.display='none'; document.getElementById('vdt').classList.add('visible'); renderDetail(); window.scrollTo(0,0); }
+function goBack(){ AID=null; document.getElementById('vll').style.display=''; document.getElementById('vdt').classList.remove('visible'); renderList(); }
+function getEv(){ return D.events.find(function(e){ return e.id===AID; }); }
+
+function renderDetail(){
+  var ev=getEv(); if(!ev)return;
+  document.getElementById('dhd').innerHTML='<div class="dhd"><div><h2>'+ev.nom+'</h2><div class="dmt">'+(ev.data?'<span>&#128197; '+ffull(ev.data)+'</span>':'')+(ev.hora?'<span>&#128336; '+ev.hora+'</span>':'')+(ev.lloc?'<span>&#128205; '+ev.lloc+'</span>':'')+'</div></div><button class="bde" id="bdelev">Eliminar</button></div>';
+  document.getElementById('bdelev').addEventListener('click',(function(id){ return function(){ delEv(id); }; })(ev.id));
+  renderDemand(); renderVehicles();
+}
+
+// ── DEMAND ───────────────────────────────────────────────────
+function renderDemand(){
+  var ev=getEv();
+  [{dir:'anada',id:'dla'},{dir:'tornada',id:'dlt'}].forEach(function(x){
+    var k=x.dir==='anada'?'demandaAnada':'demandaTornada';
+    var lst=ev[k]||[]; var ul=document.getElementById(x.id); ul.innerHTML='';
+    lst.forEach(function(nom,i){
+      var li=document.createElement('li'); li.innerHTML='<span>'+nom+'</span>';
+      var b=document.createElement('button'); b.className='brm'; b.textContent='x';
+      b.addEventListener('click',(function(d,ix){ return function(){ rmDemand(d,ix); }; })(x.dir,i));
+      li.appendChild(b); ul.appendChild(li);
+    });
+  });
+}
+function addDemand(dir){
+  var inp=document.getElementById(dir==='anada'?'ida':'idt');
+  var nom=inp.value.trim(); if(!nom)return;
+  var ev=getEv(); var k=dir==='anada'?'demandaAnada':'demandaTornada';
+  ev[k]=ev[k]||[]; ev[k].push(nom);
+  saveAll(function(){ inp.value=''; renderDemand(); toast(nom+' afegit/da a la demanda'); });
+}
+function rmDemand(dir,idx){
+  var ev=getEv(); var k=dir==='anada'?'demandaAnada':'demandaTornada';
+  ev[k].splice(idx,1); saveAll(renderDemand);
+}
+
+// ── VEHICLES ─────────────────────────────────────────────────
+function renderVehicles(){
+  var ev=getEv(); var co=ev.cotxes||[];
+  var g=document.getElementById('vgrd'); var em=document.getElementById('vem');
+  if(!co.length){ g.innerHTML=''; em.style.display=''; return; }
+  em.style.display='none'; g.innerHTML='';
+  co.forEach(function(c,idx){
+    var pl=parseInt(c.places)||4;
+    var pA=c.paxAnada||[]; var pT=c.paxTornada||[];
+    var lA=Math.max(0,pl-pA.length); var lT=Math.max(0,pl-pT.length);
+    function dots(occ,tot){ var s=''; for(var i=0;i<tot;i++){ s+='<div class="pd '+(i<occ?'occ':'fr')+'"></div>'; } return s; }
+    var cost=calcCost(c);
+    var cotxeStr=[c.marca,c.model,c.color,c.matricula].filter(Boolean).join(' · ');
+    var costHtml='';
+    if(cost.km>0){
+      costHtml='<div class="cbox"><div class="ctit">Cost estimat per persona i trajecte ('+pl+' places)</div>'+
+        '<div class="crow"><span class="cl">Combustible per trajecte</span><span class="cv">'+cost.comb.toFixed(2)+' &#8364;</span></div>'+
+        (cost.pa>0?'<div class="crow"><span class="cl">Peatge anada</span><span class="cv">'+cost.pa.toFixed(2)+' &#8364;</span></div>':'')+
+        (cost.pt>0?'<div class="crow"><span class="cl">Peatge tornada</span><span class="cv">'+cost.pt.toFixed(2)+' &#8364;</span></div>':'')+
+        '<div class="crow tot"><span class="cl">Per persona — anada</span><span class="cv">'+cost.anada.toFixed(2)+' &#8364;</span></div>'+
+        '<div class="crow tot"><span class="cl">Per persona — tornada</span><span class="cv">'+cost.tornada.toFixed(2)+' &#8364;</span></div>'+
+        '<div class="cnote">Calculat amb '+pl+' persones al cotxe, 6 L/100 km a 2 &#8364;/L</div></div>';
+    }
+    var card=document.createElement('div'); card.className='vc';
+    card.innerHTML='<div class="vch"><div class="vchl"><div class="vnu">Vehicle '+(idx+1)+'</div><div class="vnm">'+c.conductor+'</div>'+(c.tlf?'<div class="vtf">&#128222; '+c.tlf+'</div>':'')+(cotxeStr?'<div class="vco">'+cotxeStr+'</div>':'')+'</div><button class="bdv">&#215;</button></div>'+
+      '<div class="vbd"><div class="vfs">'+
+        '<div class="vf"><div class="lb">Sortida anada</div><input class="fla" value="'+(c.llocAnada||'')+'" placeholder="Lloc de sortida..."></div>'+
+        '<div class="vf"><div class="lb">Hora anada</div><input type="time" class="fha" value="'+(c.horaAnada||'')+'"></div>'+
+        '<div class="vf"><div class="lb">Sortida tornada</div><input class="flt" value="'+(c.llocTornada||'')+'" placeholder="Lloc..."></div>'+
+        '<div class="vf"><div class="lb">Hora tornada</div><input type="time" class="fht" value="'+(c.horaTornada||'')+'"></div>'+
+        '<div class="vf"><div class="lb">Km (anada, auto)</div><input type="number" class="fkm" value="'+(c.km||'')+'" min="0" placeholder="Auto..."></div>'+
+        '<div class="vf"><div class="lb">Peatge anada (&#8364;)</div><input type="number" class="fpa" value="'+(c.peatgeAnada||0)+'" min="0" step="0.1"></div>'+
+        '<div class="vf"><div class="lb">Peatge tornada (&#8364;)</div><input type="number" class="fpt" value="'+(c.peatgeTornada||0)+'" min="0" step="0.1"></div>'+
+        '<div class="vf"><div class="lb">Places</div><input type="number" class="fpl" value="'+pl+'" min="1" max="9"></div>'+
+      '</div>'+costHtml+
+      '<div class="trip"><div class="tlb">Anada <span class="pc">'+lA+' lloc'+(lA!==1?'s':'')+' lliure'+(lA!==1?'s':'')+'</span></div><div class="ptrk">'+dots(pA.length,pl)+'</div><div class="pla"></div>'+(lA>0?'<div class="pa2"><input class="ia" placeholder="El teu nom..."><button class="bj bja">Apuntar-me</button></div>':'<div class="tf">Cotxe complet</div>')+'</div>'+
+      '<div class="tdv"></div>'+
+      '<div class="trip"><div class="tlb">Tornada <span class="pc">'+lT+' lloc'+(lT!==1?'s':'')+' lliure'+(lT!==1?'s':'')+'</span></div><div class="ptrk">'+dots(pT.length,pl)+'</div><div class="plt"></div>'+(lT>0?'<div class="pa2"><input class="it" placeholder="El teu nom..."><button class="bj bjt">Apuntar-me</button></div>':'<div class="tf">Cotxe complet</div>')+'</div>'+
+      '</div>';
+
+    // Pax lists
+    var pla=card.querySelector('.pla');
+    pA.forEach(function(nom,i){ var row=document.createElement('div'); row.className='pr'; row.innerHTML='<span class="pn">'+nom+'</span>'; var b=document.createElement('button'); b.className='brp'; b.textContent='x'; b.addEventListener('click',(function(cid,ix){ return function(){ rmPax(cid,'anada',ix); }; })(c.id,i)); row.appendChild(b); pla.appendChild(row); });
+    var plt=card.querySelector('.plt');
+    pT.forEach(function(nom,i){ var row=document.createElement('div'); row.className='pr'; row.innerHTML='<span class="pn">'+nom+'</span>'; var b=document.createElement('button'); b.className='brp'; b.textContent='x'; b.addEventListener('click',(function(cid,ix){ return function(){ rmPax(cid,'tornada',ix); }; })(c.id,i)); row.appendChild(b); plt.appendChild(row); });
+
+    // Editable fields
+    function bf(sel,key){
+      var inp=card.querySelector(sel); if(!inp)return;
+      inp.addEventListener('change',(function(cid,k,el){ return function(){
+        var ev2=getEv(); var c2=ev2.cotxes.find(function(x){ return x.id===cid; }); if(!c2)return;
+        c2[k]=el.value;
+        if(k==='llocAnada'&&el.value){
+          var dest=getEv().lloc;
+          if(dest){ calcDist(el.value,dest,function(km){ var ev3=getEv(); var c3=ev3&&ev3.cotxes.find(function(x){ return x.id===cid; }); if(c3&&km!==null){c3.km=km;} saveAll(renderVehicles); }); return; }
+        }
+        saveAll(renderVehicles);
+      }; })(c.id,key,inp));
+    }
+    bf('.fla','llocAnada'); bf('.fha','horaAnada'); bf('.flt','llocTornada'); bf('.fht','horaTornada');
+    bf('.fkm','km'); bf('.fpa','peatgeAnada'); bf('.fpt','peatgeTornada'); bf('.fpl','places');
+
+    var bja=card.querySelector('.bja'); if(bja) bja.addEventListener('click',(function(cid,c2){ return function(){ addPax(cid,'anada',c2.querySelector('.ia')); }; })(c.id,card));
+    var bjt=card.querySelector('.bjt'); if(bjt) bjt.addEventListener('click',(function(cid,c2){ return function(){ addPax(cid,'tornada',c2.querySelector('.it')); }; })(c.id,card));
+    var ia=card.querySelector('.ia'); if(ia) ia.addEventListener('keydown',(function(cid,el){ return function(e){ if(e.key==='Enter') addPax(cid,'anada',el); }; })(c.id,ia));
+    var it=card.querySelector('.it'); if(it) it.addEventListener('keydown',(function(cid,el){ return function(e){ if(e.key==='Enter') addPax(cid,'tornada',el); }; })(c.id,it));
+    card.querySelector('.bdv').addEventListener('click',(function(cid){ return function(){ delVehicle(cid); }; })(c.id));
+    g.appendChild(card);
+  });
+}
+
+function addPax(cid,dir,inp){
+  var nom=inp.value.trim(); if(!nom)return;
+  var ev=getEv(); var c=ev.cotxes.find(function(x){ return x.id===cid; }); if(!c)return;
+  var k=dir==='anada'?'paxAnada':'paxTornada'; c[k]=c[k]||[];
+  if(c[k].length>=parseInt(c.places)){ toast('El cotxe ja es complet!'); return; }
+  c[k].push(nom);
+  saveAll(function(){ renderVehicles(); toast(nom+' apuntat/ada'); });
+}
+function rmPax(cid,dir,idx){
+  var ev=getEv(); var c=ev.cotxes.find(function(x){ return x.id===cid; });
+  var k=dir==='anada'?'paxAnada':'paxTornada'; c[k].splice(idx,1);
+  saveAll(renderVehicles);
+}
+function delVehicle(cid){
+  if(!confirm('Eliminar aquest vehicle?'))return;
+  var ev=getEv(); ev.cotxes=ev.cotxes.filter(function(c){ return c.id!==cid; });
+  saveAll(function(){ renderVehicles(); toast('Vehicle eliminat'); });
+}
+function delEv(id){
+  if(!confirm('Eliminar tot l\'esdeveniment?'))return;
+  D.events=D.events.filter(function(e){ return e.id!==id; });
+  saveAll(function(){ goBack(); toast('Esdeveniment eliminat'); });
+}
+
+// ── DRIVER MEMORY ────────────────────────────────────────────
+function saveDriver(nom,tlf,marca,model){
+  if(!nom)return;
+  var idx=DRIVERS.findIndex(function(d){ return d.nom.toLowerCase()===nom.toLowerCase(); });
+  var entry={nom:nom,tlf:tlf||'',marca:marca||'',model:model||''};
+  if(idx>=0){DRIVERS[idx]=entry;}else{DRIVERS.push(entry);}
+  try{ localStorage.setItem(KDR,JSON.stringify(DRIVERS)); }catch(e){}
+}
+function setupAC(){
+  var inp=document.getElementById('vc'); var sugg=document.getElementById('csugg');
+  inp.addEventListener('input',function(){
+    var val=inp.value.trim().toLowerCase();
+    if(!val){ sugg.style.display='none'; return; }
+    var hits=DRIVERS.filter(function(d){ return d.nom.toLowerCase().startsWith(val); });
+    if(!hits.length){ sugg.style.display='none'; return; }
+    sugg.innerHTML='';
+    hits.slice(0,5).forEach(function(d){
+      var b=document.createElement('button'); b.type='button';
+      b.textContent=d.nom+([d.marca,d.model].filter(Boolean).length?' — '+[d.marca,d.model].filter(Boolean).join(' '):'');
+      b.addEventListener('click',function(){ document.getElementById('vc').value=d.nom; document.getElementById('vt').value=d.tlf||''; document.getElementById('vmk').value=d.marca||''; document.getElementById('vmo').value=d.model||''; sugg.style.display='none'; });
+      sugg.appendChild(b);
+    });
+    sugg.style.display='block';
+  });
+  document.addEventListener('click',function(e){ if(!sugg.contains(e.target)&&e.target!==inp) sugg.style.display='none'; });
+}
+
+// ── MODALS ───────────────────────────────────────────────────
+function openModalEv(){ ['en','eh','el'].forEach(function(i){ document.getElementById(i).value=''; }); document.getElementById('ed').value=new Date().toISOString().split('T')[0]; document.getElementById('mev').classList.add('open'); setTimeout(function(){ document.getElementById('en').focus(); },100); }
+function openModalV(){ ['vc','vt','vmk','vmo','vcl','vma','vla','vha','vlt','vht'].forEach(function(i){ document.getElementById(i).value=''; }); document.getElementById('vp').value='4'; document.getElementById('vpa').value='0'; document.getElementById('vpt').value='0'; document.getElementById('csugg').style.display='none'; document.getElementById('mvh').classList.add('open'); setTimeout(function(){ document.getElementById('vc').focus(); },100); }
+
+function crearEv(){
+  var nom=document.getElementById('en').value.trim(); if(!nom){ document.getElementById('en').focus(); return; }
+  var nou={id:uid(),nom:nom,data:document.getElementById('ed').value,hora:document.getElementById('eh').value.trim(),lloc:document.getElementById('el').value.trim(),cotxes:[],demandaAnada:[],demandaTornada:[]};
+  D.events.push(nou);
+  saveAll(function(){ closeAll(); toast('"'+nom+'" creat'); openEv(nou.id); });
+}
+function crearVehicle(){
+  var cond=document.getElementById('vc').value.trim(); if(!cond){ document.getElementById('vc').focus(); return; }
+  var ev=getEv();
+  var llocAnada=document.getElementById('vla').value.trim();
+  var nou={id:uid(),conductor:cond,tlf:document.getElementById('vt').value.trim(),places:document.getElementById('vp').value,marca:document.getElementById('vmk').value.trim(),model:document.getElementById('vmo').value.trim(),color:document.getElementById('vcl').value.trim(),matricula:document.getElementById('vma').value.trim().toUpperCase(),llocAnada:llocAnada,horaAnada:document.getElementById('vha').value,peatgeAnada:document.getElementById('vpa').value,llocTornada:document.getElementById('vlt').value.trim(),horaTornada:document.getElementById('vht').value,peatgeTornada:document.getElementById('vpt').value,km:'',paxAnada:[],paxTornada:[]};
+  ev.cotxes=ev.cotxes||[]; ev.cotxes.push(nou);
+  saveDriver(cond,nou.tlf,nou.marca,nou.model);
+  closeAll();
+  if(llocAnada&&ev.lloc){
+    toast('Calculant distancia...');
+    calcDist(llocAnada,ev.lloc,function(km){
+      var ev2=getEv(); var c2=ev2&&ev2.cotxes.find(function(x){ return x.id===nou.id; });
+      if(c2&&km!==null){ c2.km=km; }
+      saveAll(function(){ renderVehicles(); toast('Vehicle de '+cond+' afegit'+(km!==null?' ('+km+' km)':'')); });
+    });
+  } else { saveAll(function(){ renderVehicles(); toast('Vehicle de '+cond+' afegit'); }); }
+}
+
+// ── LISTENERS ────────────────────────────────────────────────
+document.getElementById('bnouev').addEventListener('click',openModalEv);
+document.getElementById('btorn').addEventListener('click',goBack);
+document.getElementById('bcev').addEventListener('click',closeAll);
+document.getElementById('bxev').addEventListener('click',crearEv);
+document.getElementById('bcvh').addEventListener('click',closeAll);
+document.getElementById('bxvh').addEventListener('click',crearVehicle);
+document.getElementById('bnouv').addEventListener('click',openModalV);
+document.getElementById('bda').addEventListener('click',function(){ addDemand('anada'); });
+document.getElementById('bdt').addEventListener('click',function(){ addDemand('tornada'); });
+document.getElementById('ida').addEventListener('keydown',function(e){ if(e.key==='Enter') addDemand('anada'); });
+document.getElementById('idt').addEventListener('keydown',function(e){ if(e.key==='Enter') addDemand('tornada'); });
+document.querySelectorAll('.ov').forEach(function(o){ o.addEventListener('click',function(e){ if(e.target===o) closeAll(); }); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAll(); });
+
+// ── INIT ─────────────────────────────────────────────────────
+setupAC();
+checkBanner();
+loadAll();
+</script>
+</body>
+</html>
